@@ -161,7 +161,11 @@
       headers: { "content-type": "application/json", "x-inbox-token": token, ...(opts.headers || {}) },
     });
     if (res.status === 401) throw new Error("Code secret refusé : vérifie les réglages.");
-    if (!res.ok) throw new Error("Erreur serveur (" + res.status + ")");
+    if (!res.ok) {
+      let detail = "";
+      try { detail = (await res.json()).error || ""; } catch {}
+      throw new Error("Erreur serveur (" + res.status + ")" + (detail ? " : " + detail : ""));
+    }
     return res.json();
   }
 
