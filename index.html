@@ -140,14 +140,28 @@
 
 <script>
 (() => {
-  const store = {
-    get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  // Stockage doublé (localStorage + cookie 10 ans) : iOS vide parfois l'un des deux
+  const DEFAULT_URL = "https://bujmsxqqevwittaqfizc.supabase.co/functions/v1/inbox";
+  const cookieGet = (k) => {
+    try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
   };
+  const cookieSet = (k, v) => {
+    try { document.cookie = k + "=" + encodeURIComponent(v) + "; max-age=315360000; path=/; SameSite=Strict; Secure"; } catch {}
+  };
+  const store = {
+    get(k, d = "") {
+      let v = null;
+      try { v = localStorage.getItem(k); } catch {}
+      if (v == null) { v = cookieGet(k); if (v != null) { try { localStorage.setItem(k, v); } catch {} } }
+      return v ?? d;
+    },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} cookieSet(k, v); },
+  };
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
   const $ = (s) => document.querySelector(s);
   const state = { messages: [], filter: "all", open: new Set() };
 
-  const cfg = () => ({ url: store.get("rp_url").replace(/\/+$/, ""), token: store.get("rp_token"), tone: store.get("rp_tone") });
+  const cfg = () => ({ url: (store.get("rp_url") || DEFAULT_URL).replace(/\/+$/, ""), token: store.get("rp_token"), tone: store.get("rp_tone") });
 
   function toast(t) {
     const el = $("#toast"); el.textContent = t; el.classList.add("show");
