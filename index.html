@@ -16,80 +16,132 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b0c; --card:#151517; --line:#242427; --text:#f2efe8; --mute:#8b8892;
-    --acid:#d4ff3a; --wa:#25d366; --im:#3b9bff; --hot:#ff5a36; --warm:#ffb020;
+    --bg:#0b0b0c; --card:#151517; --card2:#1d1d20; --line:#242427; --text:#f2efe8; --mute:#8b8892;
+    --acid:#d4ff3a; --wa:#25d366; --im:#3b9bff; --ig:#ff4f8b; --hot:#ff5a36; --warm:#ffb020; --vip:#ffd23f;
     --r:22px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
   body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 40px)}
-  /* grain */
+  body.lock{overflow:hidden}
   body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:0;opacity:.07;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  /* halo */
   body::after{content:"";position:fixed;width:520px;height:520px;right:-260px;top:-260px;border-radius:50%;
     background:radial-gradient(circle,rgba(212,255,58,.18),transparent 65%);pointer-events:none;z-index:0}
   main{position:relative;z-index:1;max-width:560px;margin:0 auto}
+  button{font-family:inherit}
 
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
   .brand{display:flex;align-items:center;gap:10px}
   .brand img{height:30px;width:auto;display:block}
   .brand .wordmark{font:800 15px Syne,sans-serif;letter-spacing:.02em}
   .iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);
     display:grid;place-items:center;font-size:18px;cursor:pointer}
 
-  .hero{margin:4px 0 28px}
-  .hero .big{font:800 clamp(84px,30vw,150px)/.85 Syne,sans-serif;letter-spacing:-.04em;color:var(--acid);
-    display:inline-block;transform:rotate(-2deg)}
+  .hero{margin:4px 0 22px}
+  .hero .big{font:800 clamp(84px,30vw,150px)/.85 Syne,sans-serif;letter-spacing:-.04em;color:var(--acid);display:inline-block;transform:rotate(-2deg)}
   .hero .big.zero{color:var(--text)}
-  .hero p{margin:12px 0 0;font:600 22px/1.15 Syne,sans-serif;max-width:14ch}
+  .hero p{margin:12px 0 0;font:600 22px/1.15 Syne,sans-serif;max-width:15ch}
   .hero small{display:block;margin-top:8px;color:var(--mute)}
+  .courageBtn{margin-top:18px;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--text);color:var(--bg);
+    font:800 15px Syne;padding:13px 18px;border-radius:99px;cursor:pointer;transform:rotate(-1deg)}
+  .courageBtn span{font:500 12px Inter;opacity:.6}
 
-  .filters{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
-  .chip{border:1px solid var(--line);background:transparent;color:var(--mute);padding:8px 14px;border-radius:99px;font:500 13px Inter;cursor:pointer;white-space:nowrap}
+  .filters{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--mute);padding:8px 14px;border-radius:99px;font:500 13px Inter;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
   .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip .n{font-size:11px;opacity:.6}
+  .chip.small{padding:6px 11px;font-size:12px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 
-  .list{display:flex;flex-direction:column;gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden;
-    animation:in .35s ease both}
+  .list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden;animation:in .35s ease both}
   @keyframes in{from{opacity:0;transform:translateY(8px)}}
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--heat,var(--line))}
+  .card.vip{border-color:rgba(255,210,63,.35)}
   .top{display:flex;align-items:center;gap:10px}
-  .avatar{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font:800 16px Syne;color:#0b0b0c;flex:none}
+  .who-btn{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;color:inherit;padding:0;text-align:left;cursor:pointer}
+  .avatar{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font:800 16px Syne;color:#0b0b0c;flex:none;position:relative}
+  .avatar .star{position:absolute;right:-5px;top:-6px;font-size:14px;filter:drop-shadow(0 1px 2px #000)}
   .who{flex:1;min-width:0}
   .who b{display:block;font:600 16px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who span{color:var(--mute);font-size:12.5px}
-  .badge{font:600 11px Inter;padding:4px 8px;border-radius:99px;flex:none}
+  .tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+  .badge{font:600 11px Inter;padding:4px 8px;border-radius:99px}
   .badge.whatsapp{background:rgba(37,211,102,.14);color:var(--wa)}
   .badge.messages{background:rgba(59,155,255,.14);color:var(--im)}
-  .msgs{margin:12px 0 14px;display:flex;flex-direction:column;gap:6px}
-  .bubble{background:#1d1d20;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .badge.instagram{background:rgba(255,79,139,.14);color:var(--ig)}
+  .badge.cat{background:#232326;color:var(--mute)}
+  .msgs{margin:12px 0 12px;display:flex;flex-direction:column;gap:6px}
+  .bubble{background:var(--card2);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
   .bubble time{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+  .bubble .grp{display:block;color:var(--mute);font-size:11px;margin-bottom:2px}
   .more{color:var(--mute);font-size:12.5px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+
+  .draft{margin:0 0 10px}
+  .draft textarea{width:100%;min-height:46px;max-height:200px;resize:none;background:#0f0f11;border:1px dashed #333338;color:var(--text);
+    border-radius:14px;padding:11px 12px;font:14.5px/1.4 Inter;outline:none}
+  .draft textarea:focus{border-style:solid;border-color:var(--acid)}
+  .draft .hint{font-size:11.5px;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn{border:0;border-radius:14px;padding:12px 10px;font:600 14px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-  .btn.claude{grid-column:1/-1;background:var(--acid);color:#0b0b0c}
-  .btn.open{background:#232326;color:var(--text)}
-  .btn.done{background:#232326;color:var(--text)}
-  .btn.later{grid-column:1/-1;background:transparent;color:var(--mute);border:1px dashed var(--line);padding:9px}
+  .btn{border:0;border-radius:14px;padding:12px 10px;font:600 14px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--text);background:#232326}
+  .btn.acid{background:var(--acid);color:#0b0b0c}
+  .btn.full{grid-column:1/-1}
+  .btn.ghost{background:transparent;color:var(--mute);border:1px dashed var(--line);padding:9px}
   .btn:active{transform:scale(.98)}
+  .later-menu{grid-column:1/-1;display:none;gap:6px;flex-wrap:wrap}
+  .later-menu.open{display:flex}
+  .later-menu .chip{flex:1;justify-content:center}
 
   .empty{text-align:center;padding:50px 10px;color:var(--mute)}
   .empty .art{font:800 64px Syne;color:var(--acid);transform:rotate(-6deg);display:inline-block}
 
-  /* réglages */
   dialog{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:26px;padding:22px;width:min(92vw,480px)}
   dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
-  dialog h2{font:800 24px Syne;margin:0 0 6px}
+  dialog h2{font:800 24px Syne;margin:0 0 6px;overflow:hidden;text-overflow:ellipsis}
   dialog p{color:var(--mute);margin:0 0 16px;font-size:13.5px}
-  label{display:block;font:600 12px Inter;color:var(--mute);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+  label{display:block;font:600 12px Inter;color:var(--mute);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.06em}
   input{width:100%;background:#0f0f11;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:14px Inter}
   .row{display:flex;gap:8px;margin-top:18px}
   .row .btn{flex:1}
+  .seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .seg .chip{justify-content:center;padding:11px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;background:#0f0f11;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+  .toggle .sw{width:44px;height:26px;border-radius:99px;background:#333;position:relative;transition:.2s}
+  .toggle .sw::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+  .toggle.on .sw{background:var(--vip)} .toggle.on .sw::after{left:21px}
+  .danger{color:var(--hot);background:transparent;border:1px solid rgba(255,90,54,.35)}
+
   .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%) translateY(20px);opacity:0;
-    background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font:600 13px Inter;transition:.25s;z-index:10}
+    background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font:600 13px Inter;transition:.25s;z-index:50;pointer-events:none;white-space:nowrap}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .err{color:var(--hot);font-size:13px;margin-bottom:12px}
+
+  /* ---------- Mode Courage ---------- */
+  #courage{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+  #courage.open{display:flex}
+  #courage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(212,255,58,.16),transparent 60%);pointer-events:none}
+  .c-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .c-timer{font:800 34px Syne;letter-spacing:-.02em}
+  .c-timer.low{color:var(--hot)}
+  .c-prog{height:4px;background:#222;border-radius:9px;margin:12px 0 4px;overflow:hidden;position:relative;z-index:1}
+  .c-prog i{display:block;height:100%;background:var(--acid);transition:width .3s}
+  .c-sub{color:var(--mute);font-size:13px;position:relative;z-index:1}
+  .c-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;margin:14px 0;min-height:0}
+  .c-card{width:100%;max-width:520px;max-height:100%;overflow:auto;touch-action:pan-y;transition:transform .25s ease,opacity .25s;user-select:none;-webkit-user-select:none}
+  .c-card .card{animation:none}
+  .c-card textarea{user-select:text;-webkit-user-select:text}
+  .c-hint{position:absolute;top:18px;font:800 22px Syne;padding:6px 12px;border-radius:12px;opacity:0;transition:opacity .1s;pointer-events:none;z-index:2}
+  .c-hint.left{left:10px;color:var(--warm);border:2px solid var(--warm);transform:rotate(-8deg)}
+  .c-hint.right{right:10px;color:var(--acid);border:2px solid var(--acid);transform:rotate(8deg)}
+  .c-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+  .c-btns .btn{padding:16px;font-size:15px}
+  .c-done{text-align:center}
+  .c-done .art{font:800 120px/1 Syne;color:var(--acid);transform:rotate(-6deg);display:inline-block}
+  .c-done h3{font:800 28px Syne;margin:10px 0 6px}
+  .c-done p{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -109,30 +161,60 @@
     <span class="big" id="count">–</span>
     <p id="headline">personnes attendent ta réponse</p>
     <small id="sub"></small>
+    <button class="courageBtn" id="courageBtn" hidden>⚡ Mode Courage <span>10 min, une à la fois</span></button>
   </section>
 
-  <div class="filters">
-    <button class="chip on" data-f="all">Tout</button>
-    <button class="chip" data-f="whatsapp">WhatsApp</button>
-    <button class="chip" data-f="messages">Messages</button>
-  </div>
+  <div class="filters" id="catFilters"></div>
+  <div class="filters" id="appFilters"></div>
 
   <div id="err" class="err" hidden></div>
   <section class="list" id="list"></section>
 </main>
 
+<!-- Mode Courage -->
+<section id="courage" aria-label="Mode Courage">
+  <div class="c-top">
+    <div class="c-timer" id="cTimer">10:00</div>
+    <button class="iconbtn" id="cClose" aria-label="Quitter">✕</button>
+  </div>
+  <div class="c-prog"><i id="cProg" style="width:0"></i></div>
+  <div class="c-sub" id="cSub"></div>
+  <div class="c-stage" id="cStage"></div>
+  <div class="c-btns" id="cBtns">
+    <button class="btn" id="cLater">← Plus tard</button>
+    <button class="btn acid" id="cDone">Répondu ✓ →</button>
+  </div>
+</section>
+
+<!-- Fiche contact -->
+<dialog id="contactDlg">
+  <h2 id="cdName">Contact</h2>
+  <p id="cdApp"></p>
+  <label>Catégorie</label>
+  <div class="seg" id="cdCats"></div>
+  <label>Priorité</label>
+  <div class="toggle" id="cdVip"><span>⭐ VIP, toujours en haut</span><span class="sw"></span></div>
+  <label>Bruit</label>
+  <button class="btn danger" style="width:100%" id="cdMute">Ignorer ce contact</button>
+  <div class="row"><button class="btn" id="cdClose" type="button">Fermer</button></div>
+</dialog>
+
+<!-- Réglages -->
 <dialog id="settings">
   <h2>Réglages</h2>
-  <p>L'adresse de ta fonction Supabase et ton code secret (le même que dans le raccourci).</p>
-  <label for="apiUrl">Adresse de la fonction</label>
-  <input id="apiUrl" placeholder="https://xxxx.supabase.co/functions/v1/inbox" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p>Ton code secret (le même que dans le raccourci). Il est mémorisé sur cet appareil.</p>
   <label for="apiToken">Code secret</label>
   <input id="apiToken" type="password" placeholder="ton code" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <label for="tone">Ton des brouillons (optionnel)</label>
+  <label for="tone">Ton de tes réponses (pour Claude)</label>
   <input id="tone" placeholder="ex : détendu, tutoiement, un peu d'humour">
+  <details style="margin-top:14px;color:var(--mute);font-size:13px">
+    <summary>Avancé</summary>
+    <label for="apiUrl">Adresse de la fonction</label>
+    <input id="apiUrl" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </details>
   <div class="row">
-    <button class="btn open" id="closeSettings" type="button">Annuler</button>
-    <button class="btn claude" style="grid-column:auto" id="saveSettings" type="button">Enregistrer</button>
+    <button class="btn" id="closeSettings" type="button">Annuler</button>
+    <button class="btn acid" id="saveSettings" type="button">Enregistrer</button>
   </div>
 </dialog>
 
@@ -140,14 +222,10 @@
 
 <script>
 (() => {
-  // Stockage doublé (localStorage + cookie 10 ans) : iOS vide parfois l'un des deux
+  // ---------- Stockage doublé (localStorage + cookie 10 ans)
   const DEFAULT_URL = "https://bujmsxqqevwittaqfizc.supabase.co/functions/v1/inbox";
-  const cookieGet = (k) => {
-    try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
-  };
-  const cookieSet = (k, v) => {
-    try { document.cookie = k + "=" + encodeURIComponent(v) + "; max-age=315360000; path=/; SameSite=Strict; Secure"; } catch {}
-  };
+  const cookieGet = (k) => { try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; } catch { return null; } };
+  const cookieSet = (k, v) => { try { document.cookie = k + "=" + encodeURIComponent(v) + "; max-age=315360000; path=/; SameSite=Strict; Secure"; } catch {} };
   const store = {
     get(k, d = "") {
       let v = null;
@@ -157,172 +235,348 @@
     },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} cookieSet(k, v); },
   };
+  // brouillons : localStorage seulement (peuvent être longs)
+  const drafts = {
+    get(k) { try { return localStorage.getItem("rp_draft_" + k) || ""; } catch { return ""; } },
+    set(k, v) { try { v ? localStorage.setItem("rp_draft_" + k, v) : localStorage.removeItem("rp_draft_" + k); } catch {} },
+  };
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
-  const $ = (s) => document.querySelector(s);
-  const state = { messages: [], filter: "all", open: new Set() };
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const CATS = [["perso", "Perso", "#c9a7ff"], ["asso", "Asso", "#ffb020"], ["clients", "Clients", "#3be8c9"], ["taf", "Taf", "#8fb3ff"]];
+  const APPS = { whatsapp: "WhatsApp", messages: "Messages", instagram: "Instagram" };
+  const state = { messages: [], contacts: new Map(), cat: "all", app: "all", open: new Set() };
 
   const cfg = () => ({ url: (store.get("rp_url") || DEFAULT_URL).replace(/\/+$/, ""), token: store.get("rp_token"), tone: store.get("rp_tone") });
+  const keyOf = (app, sender) => app + "|" + sender;
+  const contactOf = (app, sender) => state.contacts.get(keyOf(app, sender)) || { category: null, vip: false, muted: false };
 
-  function toast(t) {
-    const el = $("#toast"); el.textContent = t; el.classList.add("show");
-    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800);
-  }
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1900); }
 
   async function api(path = "", opts = {}) {
     const { url, token } = cfg();
-    const res = await fetch(url + path, {
-      ...opts,
-      headers: { "content-type": "application/json", "x-inbox-token": token, ...(opts.headers || {}) },
-    });
+    const res = await fetch(url + path, { ...opts, headers: { "content-type": "application/json", "x-inbox-token": token, ...(opts.headers || {}) } });
     if (res.status === 401) throw new Error("Code secret refusé : vérifie les réglages.");
-    if (!res.ok) {
-      let detail = "";
-      try { detail = (await res.json()).error || ""; } catch {}
-      throw new Error("Erreur serveur (" + res.status + ")" + (detail ? " : " + detail : ""));
-    }
+    if (!res.ok) { let d = ""; try { d = (await res.json()).error || ""; } catch {} throw new Error("Erreur serveur (" + res.status + ")" + (d ? " : " + d : "")); }
     return res.json();
   }
 
   async function load() {
-    const { url, token } = cfg();
-    if (!url || !token) { openSettings(); render(); return; }
+    if (!cfg().token) { openSettings(); render(); return; }
     $("#err").hidden = true;
     try {
-      const { messages } = await api("");
+      const { messages, contacts } = await api("");
       state.messages = messages || [];
-    } catch (e) {
-      $("#err").textContent = e.message; $("#err").hidden = false;
-    }
+      state.contacts = new Map((contacts || []).map(c => [keyOf(c.app, c.sender), c]));
+    } catch (e) { $("#err").textContent = e.message; $("#err").hidden = false; }
     render();
   }
 
+  // ---------- Données
   function threads() {
-    const now = Date.now();
-    const map = new Map();
+    const now = Date.now(); const map = new Map();
     for (const m of state.messages) {
       if (m.snooze_until && new Date(m.snooze_until).getTime() > now) continue;
-      const k = m.app + "|" + m.sender;
-      if (!map.has(k)) map.set(k, { app: m.app, sender: m.sender, items: [] });
+      const k = keyOf(m.app, m.sender);
+      if (!map.has(k)) map.set(k, { key: k, app: m.app, sender: m.sender, items: [] });
       map.get(k).items.push(m);
     }
-    return [...map.values()]
-      .map(t => ({ ...t, first: new Date(t.items[0].received_at), last: new Date(t.items[t.items.length - 1].received_at) }))
-      .sort((a, b) => a.first - b.first); // le plus ancien en premier
+    return [...map.values()].map(t => {
+      const c = contactOf(t.app, t.sender);
+      return { ...t, contact: c, first: new Date(t.items[0].received_at) };
+    }).filter(t => !t.contact.muted)
+      .sort((a, b) => (b.contact.vip - a.contact.vip) || (a.first - b.first)); // VIP d'abord, puis le plus ancien
   }
+  const filtered = (all) => all.filter(t =>
+    (state.app === "all" || t.app === state.app) &&
+    (state.cat === "all" || (state.cat === "vip" ? t.contact.vip : state.cat === "none" ? !t.contact.category : t.contact.category === state.cat)));
 
-  const ago = (d) => {
-    const m = Math.round((Date.now() - d) / 60000);
-    if (m < 1) return "à l'instant";
-    if (m < 60) return "il y a " + m + " min";
-    const h = Math.round(m / 60);
-    if (h < 24) return "il y a " + h + " h";
-    const j = Math.round(h / 24);
-    return "il y a " + j + " j";
-  };
-  const heat = (d) => {
-    const h = (Date.now() - d) / 3600000;
-    return h > 24 ? "var(--hot)" : h > 4 ? "var(--warm)" : "var(--acid)";
-  };
+  // ---------- Utilitaires
+  const ago = (d) => { const m = Math.round((Date.now() - d) / 60000); if (m < 1) return "à l'instant"; if (m < 60) return "il y a " + m + " min"; const h = Math.round(m / 60); if (h < 24) return "il y a " + h + " h"; return "il y a " + Math.round(h / 24) + " j"; };
+  const heat = (d) => { const h = (Date.now() - d) / 3600000; return h > 24 ? "var(--hot)" : h > 4 ? "var(--warm)" : "var(--acid)"; };
   const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   const initials = (s) => s.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
-  const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const appLabel = (a) => a === "whatsapp" ? "WhatsApp" : a === "messages" ? "Messages" : a;
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const appLabel = (a) => APPS[a] || a;
+  const catLabel = (c) => (CATS.find(x => x[0] === c) || [, ""])[1];
+  const openLink = (app) => app === "whatsapp" ? "whatsapp://" : app === "instagram" ? "instagram://direct-inbox" : "sms:";
 
   function claudeLink(t) {
     const tone = cfg().tone || "détendu, naturel, tutoiement";
+    const cat = catLabel(t.contact.category);
+    const ctx = cat ? ` (catégorie : ${cat}${t.contact.vip ? ", personne importante pour moi" : ""})` : (t.contact.vip ? " (personne importante pour moi)" : "");
     const msgs = t.items.map(m => "« " + m.body + " »").join("\n");
-    const prompt =
-`Aide-moi à répondre à ce message ${appLabel(t.app)} de ${t.sender} :
+    const draft = drafts.get(t.key).trim();
+    const prompt = draft
+? `Je dois répondre à ce message ${appLabel(t.app)} de ${t.sender}${ctx} :
+
+${msgs}
+
+Voici mon brouillon :
+« ${draft} »
+
+Améliore-le en gardant mon style et ma façon de parler (ton : ${tone}). Reste court et naturel, pas de formules qui sonnent IA. Donne-moi 2 versions prêtes à copier.`
+: `Aide-moi à répondre à ce message ${appLabel(t.app)} de ${t.sender}${ctx} :
 
 ${msgs}
 
 Propose-moi 3 réponses courtes, comme si c'était moi qui écrivais (ton : ${tone}). Une des trois peut simplement dire que je reviens vers lui/elle plus tard. Pas de formules qui sonnent IA, juste les 3 réponses prêtes à copier.`;
     return "https://claude.ai/new?q=" + encodeURIComponent(prompt);
   }
-  const openLink = (app) => app === "whatsapp" ? "whatsapp://" : "sms:";
 
-  function render() {
-    const all = threads();
-    const shown = state.filter === "all" ? all : all.filter(t => t.app === state.filter);
-    const n = all.length;
-    const big = $("#count");
-    big.textContent = n; big.classList.toggle("zero", n === 0);
-    $("#headline").textContent = n === 0 ? "Personne ne t'attend." : n === 1 ? "personne attend ta réponse" : "personnes attendent ta réponse";
-    const oldest = all[0];
-    $("#sub").textContent = oldest ? "La plus ancienne : " + oldest.sender + ", " + ago(oldest.first) : "Tranquille. Profite.";
-
-    const list = $("#list");
-    if (!shown.length) {
-      list.innerHTML = `<div class="empty"><div class="art">✓</div><p>${n ? "Rien ici avec ce filtre." : "Boîte vide. Tout le monde a sa réponse."}</p></div>`;
-      return;
-    }
-    list.innerHTML = shown.map((t, i) => {
-      const key = t.app + "|" + t.sender;
-      const expanded = state.open.has(key);
-      const items = expanded ? t.items : t.items.slice(-3);
-      const hidden = t.items.length - items.length;
-      return `
-      <article class="card" style="--heat:${heat(t.first)};animation-delay:${i * 40}ms" data-k="${esc(key)}">
-        <div class="top">
-          <div class="avatar" style="background:hsl(${hue(t.sender)} 85% 70%)">${esc(initials(t.sender))}</div>
+  // ---------- Rendu d'une carte (liste et mode Courage)
+  function cardHTML(t, i = 0, inCourage = false) {
+    const expanded = inCourage || state.open.has(t.key);
+    const items = expanded ? t.items : t.items.slice(-3);
+    const hidden = t.items.length - items.length;
+    const c = t.contact; const draft = drafts.get(t.key);
+    return `
+    <article class="card ${c.vip ? "vip" : ""}" style="--heat:${heat(t.first)};animation-delay:${i * 40}ms" data-k="${esc(t.key)}">
+      <div class="top">
+        <button class="who-btn" data-act="contact" aria-label="Fiche contact">
+          <div class="avatar" style="background:hsl(${hue(t.sender)} 85% 70%)">${esc(initials(t.sender))}${c.vip ? '<span class="star">⭐</span>' : ""}</div>
           <div class="who"><b>${esc(t.sender)}</b><span>${t.items.length} message${t.items.length > 1 ? "s" : ""} · ${ago(t.first)}</span></div>
+        </button>
+        <div class="tags">
           <span class="badge ${esc(t.app)}">${esc(appLabel(t.app))}</span>
+          ${c.category ? `<span class="badge cat">${esc(catLabel(c.category))}</span>` : ""}
         </div>
-        <div class="msgs">
-          ${hidden ? `<button class="more" data-act="expand">+ ${hidden} message${hidden > 1 ? "s" : ""} plus ancien${hidden > 1 ? "s" : ""}</button>` : ""}
-          ${items.map(m => `<div class="bubble">${esc(m.body || "(sans texte)")}<time>${ago(new Date(m.received_at))}</time></div>`).join("")}
-        </div>
-        <div class="actions">
-          <a class="btn claude" href="${claudeLink(t)}" target="_blank" rel="noopener">✦ Rédiger avec Claude</a>
-          <a class="btn open" href="${openLink(t.app)}">Ouvrir ${esc(appLabel(t.app))}</a>
-          <button class="btn done" data-act="done">Répondu ✓</button>
-          <button class="btn later" data-act="later">Plus tard (3 h)</button>
-        </div>
-      </article>`;
-    }).join("");
+      </div>
+      <div class="msgs">
+        ${hidden ? `<button class="more" data-act="expand">+ ${hidden} message${hidden > 1 ? "s" : ""} plus ancien${hidden > 1 ? "s" : ""}</button>` : ""}
+        ${items.map(m => `<div class="bubble">${m.group_name ? `<span class="grp">${esc(m.group_name)}</span>` : ""}${esc(m.body || "(sans texte)")}<time>${ago(new Date(m.received_at))}</time></div>`).join("")}
+      </div>
+      <div class="draft">
+        <textarea data-draft placeholder="Commence ta réponse ici… même 3 mots, c'est bien" rows="1">${esc(draft)}</textarea>
+        <div class="hint"><span>${draft ? "Brouillon gardé ✓" : "Ton brouillon est gardé, même si tu fermes l'app"}</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn acid full" data-act="send">${draft ? "Copier et ouvrir " : "Ouvrir "}${esc(appLabel(t.app))}</button>
+        <a class="btn" data-act="claude" href="${claudeLink(t)}" target="_blank" rel="noopener">✦ ${draft ? "Améliorer" : "Idées"} avec Claude</a>
+        ${inCourage ? `<button class="btn" data-act="copy">Copier</button>` : `<button class="btn" data-act="done">Répondu ✓</button>`}
+        ${inCourage ? "" : `<button class="btn ghost full" data-act="laterMenu">Plus tard…</button>
+        <div class="later-menu">
+          <button class="chip small" data-act="later" data-h="3">3 h</button>
+          <button class="chip small" data-act="later" data-when="soir">Ce soir</button>
+          <button class="chip small" data-act="later" data-when="demain">Demain matin</button>
+          <button class="chip small" data-act="later" data-when="lundi">Lundi</button>
+        </div>`}
+      </div>
+    </article>`;
   }
 
-  $("#list").addEventListener("click", async (e) => {
-    const b = e.target.closest("[data-act]"); if (!b) return;
-    const card = b.closest(".card"); const key = card.dataset.k;
-    const [app, ...rest] = key.split("|"); const sender = rest.join("|");
-    if (b.dataset.act === "expand") { state.open.add(key); render(); return; }
+  function render() {
+    const all = threads(); const shown = filtered(all); const n = all.length;
+    const big = $("#count"); big.textContent = n; big.classList.toggle("zero", n === 0);
+    $("#headline").textContent = n === 0 ? "Personne ne t'attend." : n === 1 ? "personne attend ta réponse" : "personnes attendent ta réponse";
+    const old = all.filter(t => Date.now() - t.first > 86400000).length;
+    $("#sub").textContent = n === 0 ? "Tranquille. Profite." :
+      old ? `Dont ${old} depuis plus d'un jour. Pas grave : une réponse courte vaut mieux que pas de réponse.` :
+      "Tout est frais. Un petit quart d'heure et c'est réglé.";
+    $("#courageBtn").hidden = n === 0;
+
+    // filtres
+    const cnt = (f) => all.filter(f).length;
+    const cats = [["all", "Tout", null, n], ["vip", "⭐ VIP", null, cnt(t => t.contact.vip)],
+      ...CATS.map(([k, l, col]) => [k, l, col, cnt(t => t.contact.category === k)]),
+      ["none", "Sans catégorie", null, cnt(t => !t.contact.category)]];
+    $("#catFilters").innerHTML = cats.filter(([k, , , c]) => k === "all" || c > 0 || state.cat === k)
+      .map(([k, l, col, c]) => `<button class="chip ${state.cat === k ? "on" : ""}" data-cat="${k}">${col ? `<i class="dot" style="background:${col}"></i>` : ""}${l}<span class="n">${c}</span></button>`).join("");
+    const apps = ["all", ...Object.keys(APPS)];
+    $("#appFilters").innerHTML = apps.filter(a => a === "all" || all.some(t => t.app === a) || state.app === a)
+      .map(a => `<button class="chip small ${state.app === a ? "on" : ""}" data-app="${a}">${a === "all" ? "Toutes les apps" : appLabel(a)}</button>`).join("");
+
+    const list = $("#list");
+    if (!shown.length) { list.innerHTML = `<div class="empty"><div class="art">✓</div><p>${n ? "Rien ici avec ce filtre." : "Boîte vide. Tout le monde a sa réponse."}</p></div>`; return; }
+    list.innerHTML = shown.map((t, i) => cardHTML(t, i)).join("");
+    list.querySelectorAll("textarea[data-draft]").forEach(autosize);
+  }
+
+  function autosize(ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 200) + "px"; }
+
+  // ---------- Actions
+  function laterUntil(btn) {
+    if (btn.dataset.h) return { hours: +btn.dataset.h, label: "dans " + btn.dataset.h + " h" };
+    const d = new Date();
+    if (btn.dataset.when === "soir") { d.setHours(19, 0, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); return { until: d.toISOString(), label: "à 19 h" }; }
+    if (btn.dataset.when === "demain") { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return { until: d.toISOString(), label: "demain matin" }; }
+    if (btn.dataset.when === "lundi") { const add = ((8 - d.getDay()) % 7) || 7; d.setDate(d.getDate() + add); d.setHours(9, 0, 0, 0); return { until: d.toISOString(), label: "lundi" }; }
+    return { hours: 3, label: "dans 3 h" };
+  }
+
+  async function markDone(t) {
+    await api("/done", { method: "POST", body: JSON.stringify({ app: t.app, sender: t.sender }) });
+    state.messages = state.messages.filter(m => keyOf(m.app, m.sender) !== t.key);
+    drafts.set(t.key, "");
+  }
+  async function snooze(t, opt) {
+    const r = await api("/snooze", { method: "POST", body: JSON.stringify({ app: t.app, sender: t.sender, ...opt }) });
+    state.messages.forEach(m => { if (keyOf(m.app, m.sender) === t.key) m.snooze_until = r.until; });
+  }
+  async function copyDraft(t) {
+    const d = drafts.get(t.key).trim(); if (!d) return false;
+    try { await navigator.clipboard.writeText(d); return true; } catch { return false; }
+  }
+
+  const findThread = (key) => threads().find(t => t.key === key) || courage.queue.find(t => t.key === key);
+
+  async function handleAction(b, card) {
+    const t = findThread(card.dataset.k); if (!t) return;
     const act = b.dataset.act;
+    if (act === "expand") { state.open.add(t.key); render(); return; }
+    if (act === "contact") { openContact(t); return; }
+    if (act === "laterMenu") { b.nextElementSibling.classList.toggle("open"); return; }
+    if (act === "claude") return; // lien normal
+    if (act === "copy") { toast(await copyDraft(t) ? "Copié 📋" : "Écris d'abord un brouillon"); return; }
+    if (act === "send") {
+      const had = drafts.get(t.key).trim();
+      if (had) toast(await copyDraft(t) ? "Copié : colle-le dans la conv 📋" : "Copie impossible, sélectionne le texte");
+      setTimeout(() => { location.href = openLink(t.app); }, had ? 450 : 0);
+      return;
+    }
     card.style.transition = ".25s"; card.style.opacity = ".3";
     try {
-      if (act === "done") await api("/done", { method: "POST", body: JSON.stringify({ app, sender }) });
-      if (act === "later") await api("/snooze", { method: "POST", body: JSON.stringify({ app, sender, hours: 3 }) });
-      state.messages = state.messages.filter(m => !(m.app === app && m.sender === sender) || act === "later");
-      if (act === "later") {
-        const until = new Date(Date.now() + 3 * 3600000).toISOString();
-        state.messages.forEach(m => { if (m.app === app && m.sender === sender) m.snooze_until = until; });
-      }
-      toast(act === "done" ? "Bien joué 👊" : "On t'en reparle dans 3 h");
+      if (act === "done") { await markDone(t); toast("Bien joué 👊"); }
+      if (act === "later") { const o = laterUntil(b); await snooze(t, o); toast("On t'en reparle " + o.label); }
       render();
     } catch (err) { card.style.opacity = "1"; toast(err.message); }
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const card = b.closest(".card"); if (!card) return;
+    if (b.dataset.act !== "claude") e.preventDefault();
+    handleAction(b, card);
+  });
+  document.addEventListener("input", (e) => {
+    const ta = e.target.closest("textarea[data-draft]"); if (!ta) return;
+    const key = ta.closest(".card").dataset.k;
+    drafts.set(key, ta.value); autosize(ta);
+    const card = ta.closest(".card"); const t = findThread(key);
+    const hint = $(".hint span", card); if (hint) hint.textContent = ta.value ? "Brouillon gardé ✓" : "Ton brouillon est gardé, même si tu fermes l'app";
+    const send = $('[data-act="send"]', card); if (send && t) send.textContent = (ta.value.trim() ? "Copier et ouvrir " : "Ouvrir ") + appLabel(t.app);
+    const cl = $('[data-act="claude"]', card); if (cl && t) { cl.href = claudeLink(t); cl.textContent = "✦ " + (ta.value.trim() ? "Améliorer" : "Idées") + " avec Claude"; }
   });
 
-  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
-    state.filter = c.dataset.f; render();
-  }));
+  $("#catFilters").addEventListener("click", (e) => { const c = e.target.closest("[data-cat]"); if (!c) return; state.cat = c.dataset.cat; render(); });
+  $("#appFilters").addEventListener("click", (e) => { const c = e.target.closest("[data-app]"); if (!c) return; state.app = c.dataset.app; render(); });
 
+  // ---------- Fiche contact
+  let current = null;
+  function openContact(t) {
+    current = t; const c = contactOf(t.app, t.sender);
+    $("#cdName").textContent = t.sender; $("#cdApp").textContent = "Sur " + appLabel(t.app);
+    $("#cdCats").innerHTML = CATS.map(([k, l, col]) => `<button class="chip ${c.category === k ? "on" : ""}" data-c="${k}"><i class="dot" style="background:${col}"></i>${l}</button>`).join("");
+    $("#cdVip").classList.toggle("on", !!c.vip);
+    $("#cdMute").textContent = "Ignorer ce contact"; $("#cdMute").dataset.confirm = "";
+    $("#contactDlg").showModal();
+  }
+  async function saveContact(patch) {
+    const t = current; const prev = contactOf(t.app, t.sender);
+    const next = { ...prev, app: t.app, sender: t.sender, ...patch };
+    state.contacts.set(t.key, next); render();
+    try { await api("/contact", { method: "POST", body: JSON.stringify({ app: t.app, sender: t.sender, ...patch }) }); }
+    catch (e) { state.contacts.set(t.key, prev); render(); toast(e.message); }
+  }
+  $("#cdCats").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    const was = contactOf(current.app, current.sender).category;
+    const cat = was === b.dataset.c ? null : b.dataset.c;
+    $("#cdCats").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.c === cat));
+    saveContact({ category: cat });
+  });
+  $("#cdVip").onclick = () => { const on = !$("#cdVip").classList.contains("on"); $("#cdVip").classList.toggle("on", on); saveContact({ vip: on }); };
+  $("#cdMute").onclick = async () => {
+    const b = $("#cdMute");
+    if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "Sûr ? Ses messages ne s'afficheront plus. Touche encore"; return; }
+    $("#contactDlg").close();
+    await saveContact({ muted: true });
+    state.messages = state.messages.filter(m => keyOf(m.app, m.sender) !== current.key);
+    render(); toast(current.sender + " est ignoré");
+  };
+  $("#cdClose").onclick = () => $("#contactDlg").close();
+
+  // ---------- Mode Courage
+  const courage = { queue: [], idx: 0, done: 0, end: 0, timer: null };
+  function openCourage() {
+    courage.queue = filtered(threads()); if (!courage.queue.length) courage.queue = threads();
+    courage.idx = 0; courage.done = 0; courage.end = Date.now() + 10 * 60000;
+    $("#courage").classList.add("open"); document.body.classList.add("lock");
+    clearInterval(courage.timer); courage.timer = setInterval(tick, 500); tick(); showCourage();
+  }
+  function closeCourage() { clearInterval(courage.timer); $("#courage").classList.remove("open"); document.body.classList.remove("lock"); render(); }
+  function tick() {
+    const left = Math.max(0, courage.end - Date.now()); const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    const el = $("#cTimer"); el.textContent = m + ":" + String(s).padStart(2, "0"); el.classList.toggle("low", left < 60000);
+    if (!left) { clearInterval(courage.timer); showCourageEnd(true); }
+  }
+  function showCourage() {
+    const q = courage.queue; const total = q.length;
+    $("#cProg").style.width = (courage.idx / total * 100) + "%";
+    if (courage.idx >= total) return showCourageEnd(false);
+    $("#cSub").textContent = `${courage.idx + 1} sur ${total} · glisse à droite si c'est répondu, à gauche pour plus tard`;
+    $("#cBtns").style.display = "";
+    const t = q[courage.idx];
+    $("#cStage").innerHTML = `<div class="c-hint left">PLUS TARD</div><div class="c-hint right">RÉPONDU</div><div class="c-card" id="cCard">${cardHTML(t, 0, true)}</div>`;
+    autosize($("#cStage textarea")); bindSwipe($("#cCard"));
+  }
+  function showCourageEnd(timeUp) {
+    $("#cBtns").style.display = "none"; $("#cProg").style.width = "100%";
+    const d = courage.done;
+    $("#cSub").textContent = "";
+    $("#cStage").innerHTML = `<div class="c-done"><div class="art">${d ? d : "✓"}</div>
+      <h3>${timeUp ? "Temps écoulé." : "Pile vidée."}</h3>
+      <p>${d ? `${d} réponse${d > 1 ? "s" : ""} envoyée${d > 1 ? "s" : ""}. Franchement, bien joué.` : "Rien de répondu cette fois, c'est pas grave : tu reviens quand tu veux."}</p>
+      <button class="btn acid" style="margin:18px auto 0;padding:14px 22px" id="cBack">Retour</button></div>`;
+    $("#cBack").onclick = closeCourage;
+  }
+  async function courageNext(dir) {
+    const t = courage.queue[courage.idx]; if (!t) return;
+    const card = $("#cCard");
+    if (card) { card.style.transform = `translateX(${dir === "right" ? 120 : -120}%) rotate(${dir === "right" ? 12 : -12}deg)`; card.style.opacity = "0"; }
+    try {
+      if (dir === "right") { await markDone(t); courage.done++; }
+      else await snooze(t, { hours: 3 });
+    } catch (e) { toast(e.message); }
+    courage.idx++; setTimeout(showCourage, 220);
+  }
+  function bindSwipe(el) {
+    let x0 = null, y0 = null, dx = 0, active = false;
+    const hl = $(".c-hint.left"), hr = $(".c-hint.right");
+    el.addEventListener("pointerdown", (e) => { if (e.target.closest("textarea,button,a")) return; x0 = e.clientX; y0 = e.clientY; dx = 0; active = true; el.style.transition = "none"; });
+    el.addEventListener("pointermove", (e) => {
+      if (!active) return; dx = e.clientX - x0; const dy = e.clientY - y0;
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 10) return;
+      el.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`;
+      hr.style.opacity = Math.max(0, Math.min(1, dx / 100)); hl.style.opacity = Math.max(0, Math.min(1, -dx / 100));
+    });
+    const end = () => {
+      if (!active) return; active = false; el.style.transition = "";
+      hr.style.opacity = 0; hl.style.opacity = 0;
+      if (dx > 110) courageNext("right"); else if (dx < -110) courageNext("left"); else el.style.transform = "";
+    };
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); el.addEventListener("pointerleave", end);
+  }
+  $("#courageBtn").onclick = openCourage;
+  $("#cClose").onclick = closeCourage;
+  $("#cDone").onclick = () => courageNext("right");
+  $("#cLater").onclick = () => courageNext("left");
+
+  // ---------- Réglages
   function openSettings() {
-    const c = cfg();
-    $("#apiUrl").value = c.url; $("#apiToken").value = c.token; $("#tone").value = c.tone;
+    const c = cfg(); $("#apiUrl").value = c.url; $("#apiToken").value = c.token; $("#tone").value = c.tone;
     if (!$("#settings").open) $("#settings").showModal();
   }
   $("#settingsBtn").onclick = openSettings;
   $("#closeSettings").onclick = () => $("#settings").close();
   $("#saveSettings").onclick = () => {
-    store.set("rp_url", $("#apiUrl").value.trim());
-    store.set("rp_token", $("#apiToken").value.trim());
-    store.set("rp_tone", $("#tone").value.trim());
+    const u = $("#apiUrl").value.trim(); store.set("rp_url", u && u !== DEFAULT_URL ? u : "");
+    store.set("rp_token", $("#apiToken").value.trim()); store.set("rp_tone", $("#tone").value.trim());
     $("#settings").close(); load();
   };
   $("#refresh").onclick = () => { load(); toast("Actualisé"); };
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-  setInterval(() => { if (!document.hidden) load(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#courage").classList.contains("open")) load(); });
+  setInterval(() => { if (!document.hidden && !$("#courage").classList.contains("open") && !document.activeElement.matches("textarea")) load(); }, 60000);
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   load();
